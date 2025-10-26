@@ -1,0 +1,413 @@
+/* --- Global Styles & Variables --- */
+:root {
+    --primary-yellow: #FFD60A;
+    --dark-bg: #000000;
+    --card-bg: #1C1C1E;
+    --input-bg: #09090a;
+    --text-light: #FFFFFF;
+    --text-medium: #a2a2ac;
+    --border-color: #09090a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--text-light);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4 {
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+p {
+    margin-bottom: 1rem;
+    color: var(--text-medium);
+}
+
+section {
+    padding: 80px 0;
+}
+
+/* --- Header --- */
+header {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+.logo {
+    font-size: 1.3rem;
+    width: 100%;
+    font-weight: 500;
+    top: 80px;
+    height: 1px;
+    padding-right: 150px;
+}
+
+.header-link {
+    color: var(--text-medium);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+.header-link:hover {
+    color: var(--text-light);
+}
+
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary {
+    background-color: var(--primary-yellow);
+    color: #000;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px 5px rgba(255, 214, 10, 0.4);
+}
+
+/* --- Hero Section --- */
+.hero {
+    text-align: center;
+    padding: 100px 0;
+}
+
+.hero-icon {
+    font-size: 3rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--text-light);
+}
+
+.hero p {
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+    font-size: 1.1rem;
+    color: var(--text-medium);
+}
+
+/* --- Why Matters Section --- */
+.why-matters {
+    text-align: center;
+}
+
+.why-matters h3 {
+    font-size: 2.5rem;
+}
+
+.section-subtitle {
+    max-width: 500px;
+    margin: -15px auto 40px auto;
+    color: var(--text-medium);
+    margin-top: 20px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    padding: 40px 30px;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    border-color: var(--primary-yellow);
+}
+
+.feature-card i {
+    font-size: 2.5rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1.5rem;
+}
+
+.feature-card h4 {
+    font-size: 1.3rem;
+    color: var(--text-light);
+}
+
+/* --- Impact Section --- */
+.impact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.impact-text ul {
+    list-style: none;
+    padding-left: 0;
+    
+}
+
+.impact-text li {
+    padding-left: 25px;
+    position: relative;
+    margin-bottom: 12px;
+    font-size: 20px;
+}
+
+.impact-text li::before {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    color: var(--primary-yellow);
+    position: absolute;
+    left: 0;
+    top: 4px;
+}
+
+.impact-images {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+/* This rule now applies to BOTH images, making them identical */
+.impact-images img {
+    width: 120%;
+    height: 310px; 
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* CHANGE: The specific rule for .wide-image has been removed. */
+
+
+/* --- Donation Form Section --- */
+.donation-form {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: var(--card-bg);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid var(--border-color);
+}
+
+.form-icon {
+    font-size: 2.5rem;
+    color: var(--primary-yellow);
+    margin-bottom: 1rem;
+}
+
+.donation-form label {
+    display: block;
+    text-align: left;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.donation-form input[type="text"],
+.donation-form input[type="email"],
+.donation-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-light);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+}
+
+.donation-form input::placeholder,
+.donation-form textarea::placeholder {
+    color: #6E6E73;
+}
+
+.donation-form input:focus,
+.donation-form textarea:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+}
+
+.radio-group {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 25px;
+}
+
+.radio-group input[type="radio"] {
+    display: none;
+}
+
+.radio-group label {
+    margin-bottom: 0;
+    cursor: pointer;
+    position: relative;
+    padding-left: 30px;
+    font-size: 1rem;
+    font-weight: 400;
+}
+
+.radio-group label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--text-medium);
+    border-radius: 50%;
+}
+
+.radio-group label::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    right: 2px;
+    top: 50%;
+    transform: translateY(-50%) scale(0);
+    width: 10px;
+    height: 10px;
+    background-color: var(--primary-yellow);
+    border-radius: 50%;
+    transition: transform 0.2s ease-in-out;
+}
+
+.radio-group input[type="radio"]:checked+label::before {
+    border-color: var(--primary-yellow);
+}
+
+.radio-group input[type="radio"]:checked+label::after {
+    transform: translateY(-50%) scale(1);
+}
+
+.amount-selector {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+}
+
+.amount-btn {
+    padding: 12px 10px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-light);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+.amount-btn.active,
+.amount-btn:focus {
+    background-color: var(--primary-yellow);
+    border-color: var(--primary-yellow);
+    color: #000;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: var(--primary-yellow);
+    color: #000;
+    border: none;
+    font-size: 1.1rem;
+    padding: 10px;
+    font-weight: 700;
+}
+
+.form-disclaimer {
+    font-size: 0.8rem;
+    margin-top: 20px;
+    color: var(--text-medium);
+    line-height: 1.4;
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    padding: 40px 0;
+    margin-top: 40px;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.9rem;
+    color: var(--text-medium);
+}
+
+footer p:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    section {
+        padding: 60px 0;
+    }
+    .hero h2 {
+        font-size: 2.5rem;
+    }
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+    .impact-images {
+        grid-row: 1;
+    }
+    .amount-selector {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .amount-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .donation-form {
+        padding: 25px;
+    }
+    .hero h2 {
+        font-size: 2rem;
+    }
+}

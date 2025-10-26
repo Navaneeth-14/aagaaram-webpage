@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aagaaram Foundation - Admin Dashboard</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+
+    <!-- Remixicon -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="/admin_page/style.css">
+
+    <!-- ECharts for charts -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.3.3/dist/echarts.min.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- ... existing sidebar code ... -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <span class="logo-text">Aagaaram</span>
+                <span class="logo-admin-text">Admin</span>
+            </div>
+            <div class="sidebar-nav-container custom-scrollbar">
+                <nav>
+                    <div class="nav-section-title">Main</div>
+                    <a href="#" class="sidebar-item active">
+                        <div class="sidebar-icon"><i class="ri-dashboard-line text-gold"></i></div>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-building-line text-light-gray"></i></div>
+                        <span>Hub Management</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-user-star-line text-light-gray"></i></div>
+                        <span>Volunteers</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-truck-line text-light-gray"></i></div>
+                        <span>Drivers</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-heart-line text-light-gray"></i></div>
+                        <span>Donations</span>
+                    </a>
+                    <div class="nav-section-title">Reports</div>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-pie-chart-line text-light-gray"></i></div>
+                        <span>Analytics</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-file-chart-line text-light-gray"></i></div>
+                        <span>Reports</span>
+                    </a>
+                    <div class="nav-section-title">Settings</div>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-settings-line text-light-gray"></i></div>
+                        <span>Settings</span>
+                    </a>
+                    <a href="#" class="sidebar-item">
+                        <div class="sidebar-icon"><i class="ri-user-settings-line text-light-gray"></i></div>
+                        <span>Account</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">
+                        <i class="ri-user-line text-gold"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-name">Keerthana</div>
+                        <div class="user-role">Admin</div>
+                    </div>
+                    <button class="icon-button logout-button">
+                        <i class="ri-logout-box-line"></i>
+                    </button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- ... existing header code ... -->
+            <header class="header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <button class="icon-button mobile-menu-button">
+                            <i class="ri-menu-line"></i>
+                        </button>
+                        <h1 class="header-title">Dashboard</h1>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-bar-container">
+                            <input type="text" placeholder="Search..." class="search-input">
+                            <button class="search-button"><i class="ri-search-line"></i></button>
+                        </div>
+                        <div class="date-display">
+                            <i class="ri-calendar-line"></i>
+                            <span id="current-date"></span>
+                        </div>
+                        <button class="icon-button notification-button">
+                            <i class="ri-notification-3-line"></i>
+                            <span class="notification-dot"></span>
+                        </button>
+                        <button class="icon-button">
+                            <i class="ri-settings-3-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <main class="content-area custom-scrollbar">
+                <!-- ... existing overview and charts code ... -->
+                <div class="grid overview-grid">
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-subtitle">Volunteers</h3>
+                                <div class="kpi-value-container"><span class="kpi-value">187</span><span
+                                        class="kpi-sub-value">/ 210</span></div>
+                            </div>
+                            <div class="kpi-icon-wrapper"><i class="ri-user-star-line text-gold"></i></div>
+                        </div>
+                        <div class="card-footer"><span class="footer-text">Active volunteers</span><span
+                                class="percentage-change positive"><i class="ri-arrow-up-line"></i> 12%</span></div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-subtitle">Drivers</h3>
+                                <div class="kpi-value-container"><span class="kpi-value">43</span><span
+                                        class="kpi-sub-value">/ 50</span></div>
+                            </div>
+                            <div class="kpi-icon-wrapper"><i class="ri-truck-line text-gold"></i></div>
+                        </div>
+                        <div class="card-footer"><span class="footer-text">Active drivers</span><span
+                                class="percentage-change positive"><i class="ri-arrow-up-line"></i> 8%</span></div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-subtitle">Hubs</h3>
+                                <div class="kpi-value-container"><span class="kpi-value">12</span><span
+                                        class="kpi-sub-value">locations</span></div>
+                            </div>
+                            <div class="kpi-icon-wrapper"><i class="ri-building-line text-gold"></i></div>
+                        </div>
+                        <div class="card-footer"><span class="footer-text">Active hubs</span><span
+                                class="percentage-change neutral"><i class="ri-arrow-right-line"></i> 0%</span></div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-subtitle">People Benefitted</h3>
+                                <div class="kpi-value-container"><span class="kpi-value">1,284</span><span
+                                        class="kpi-sub-value">today</span></div>
+                            </div>
+                            <div class="kpi-icon-wrapper"><i class="ri-group-line text-gold"></i></div>
+                        </div>
+                        <div class="card-footer"><span class="footer-text">Vs yesterday</span><span
+                                class="percentage-change positive"><i class="ri-arrow-up-line"></i> 15%</span></div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-subtitle">Food Delivered</h3>
+                                <div class="kpi-value-container"><span class="kpi-value">2,475</span><span
+                                        class="kpi-sub-value">kg</span></div>
+                            </div>
+                            <div class="kpi-icon-wrapper"><i class="ri-restaurant-line text-gold"></i></div>
+                        </div>
+                        <div class="card-footer"><span class="footer-text">Vs yesterday</span><span
+                                class="percentage-change positive"><i class="ri-arrow-up-line"></i> 23%</span></div>
+                    </div>
+                    <div class="card kpi-card">
+                        <div class="card-header">
+                            <div>
+                                <h3 class="card-subtitle">Donations</h3>
+                                <div class="kpi-value-container"><span class="kpi-value">₹ 87,500</span><span
+                                        class="kpi-sub-value">today</span></div>
+                            </div>
+                            <div class="kpi-icon-wrapper"><i class="ri-heart-line text-gold"></i></div>
+                        </div>
+                        <div class="card-footer"><span class="footer-text">Vs yesterday</span><span
+                                class="percentage-change positive"><i class="ri-arrow-up-line"></i> 18%</span></div>
+                    </div>
+                </div>
+
+                <div class="grid charts-grid">
+                    <div class="card chart-card-large">
+                        <div class="card-header">
+                            <h3 class="card-title">Delivery Trends</h3>
+                            <div class="tabs">
+                                <button class="tab-button">Week</button>
+                                <button class="tab-button active">Month</button>
+                                <button class="tab-button">Year</button>
+                            </div>
+                        </div>
+                        <div id="deliveryTrendsChart" class="chart-container"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Donation Distribution</h3>
+                        </div>
+                        <div id="donationDistributionChart" class="chart-container"></div>
+                    </div>
+                </div>
+
+                <div class="grid content-grid">
+                    <div class="full-width-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Driver Tracking</h2>
+                            <div class="section-actions">
+                                <button class="button button-primary"><i class="ri-refresh-line"></i>Refresh
+                                    Map</button>
+                                <button class="button button-secondary"><i class="ri-filter-line"></i>Filter</button>
+                            </div>
+                        </div>
+                        <div class="grid driver-grid">
+                            <div id="map" class="map-container"></div>
+                            <div class="card">
+                                <!-- ... existing driver list code ... -->
+                                <div class="card-header">
+                                    <h3 class="card-title">Active Drivers</h3>
+                                    <span class="status-badge">43 Online</span>
+                                </div>
+                                <div class="driver-list custom-scrollbar">
+                                    <div class="driver-item">
+                                        <div class="driver-info-header">
+                                            <div class="driver-details">
+                                                <div class="driver-avatar"><i class="ri-user-line"></i></div><span
+                                                    class="driver-name">Vikram Singh</span>
+                                            </div><span class="driver-status on-delivery"><i
+                                                    class="ri-checkbox-circle-line"></i>On Delivery</span>
+                                        </div>
+                                        <div class="driver-location"><i class="ri-map-pin-line"></i><span>Mylapore,
+                                                Chennai</span></div>
+                                    </div>
+                                    <div class="driver-item">
+                                        <div class="driver-info-header">
+                                            <div class="driver-details">
+                                                <div class="driver-avatar"><i class="ri-user-line"></i></div><span
+                                                    class="driver-name">Anand Kumar</span>
+                                            </div><span class="driver-status returning"><i
+                                                    class="ri-time-line"></i>Returning</span>
+                                        </div>
+                                        <div class="driver-location"><i class="ri-map-pin-line"></i><span>T. Nagar,
+                                                Chennai</span></div>
+                                    </div>
+                                    <div class="driver-item">
+                                        <div class="driver-info-header">
+                                            <div class="driver-details">
+                                                <div class="driver-avatar"><i class="ri-user-line"></i></div><span
+                                                    class="driver-name">Priya Venkatesh</span>
+                                            </div><span class="driver-status on-break"><i
+                                                    class="ri-pause-circle-line"></i>On Break</span>
+                                        </div>
+                                        <div class="driver-location"><i class="ri-map-pin-line"></i><span>Adyar,
+                                                Chennai</span></div>
+                                    </div>
+                                    <div class="driver-item">
+                                        <div class="driver-info-header">
+                                            <div class="driver-details">
+                                                <div class="driver-avatar"><i class="ri-user-line"></i></div><span
+                                                    class="driver-name">Mohammed Rafiq</span>
+                                            </div><span class="driver-status on-delivery"><i
+                                                    class="ri-checkbox-circle-line"></i>On Delivery</span>
+                                        </div>
+                                        <div class="driver-location"><i class="ri-map-pin-line"></i><span>Velachery,
+                                                Chennai</span></div>
+                                    </div>
+                                    <div class="driver-item">
+                                        <div class="driver-info-header">
+                                            <div class="driver-details">
+                                                <div class="driver-avatar"><i class="ri-user-line"></i></div><span
+                                                    class="driver-name">Lakshmi Narayanan</span>
+                                            </div><span class="driver-status at-hub"><i class="ri-home-line"></i>At
+                                                Hub</span>
+                                        </div>
+                                        <div class="driver-location"><i class="ri-map-pin-line"></i><span>Porur,
+                                                Chennai</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- ... all other sections ... -->
+                    <div class="full-width-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Hub Management</h2>
+                            <div class="section-actions">
+                                <button class="button button-secondary"><i class="ri-filter-line"></i>Filter</button>
+                                <button class="button button-primary"><i class="ri-add-line"></i>Add Hub</button>
+                            </div>
+                        </div>
+                        <div class="card table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Hub Name</th>
+                                        <th>Location</th>
+                                        <th>Food Required</th>
+                                        <th>Current Stock</th>
+                                        <th>Volunteers</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Central Hub</td>
+                                        <td>T. Nagar, Chennai</td>
+                                        <td>450 kg</td>
+                                        <td>380 kg</td>
+                                        <td>24</td>
+                                        <td><span class="status-pill status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>North Chennai Hub</td>
+                                        <td>Royapuram, Chennai</td>
+                                        <td>320 kg</td>
+                                        <td>180 kg</td>
+                                        <td>18</td>
+                                        <td><span class="status-pill status-needs-supply">Needs Supply</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>South Chennai Hub</td>
+                                        <td>Adyar, Chennai</td>
+                                        <td>280 kg</td>
+                                        <td>310 kg</td>
+                                        <td>16</td>
+                                        <td><span class="status-pill status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>West Chennai Hub</td>
+                                        <td>Porur, Chennai</td>
+                                        <td>200 kg</td>
+                                        <td>220 kg</td>
+                                        <td>14</td>
+                                        <td><span class="status-pill status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>East Chennai Hub</td>
+                                        <td>Velachery, Chennai</td>
+                                        <td>250 kg</td>
+                                        <td>120 kg</td>
+                                        <td>15</td>
+                                        <td><span class="status-pill status-needs-supply">Needs Supply</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="full-width-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Volunteer Management</h2>
+                            <div class="section-actions">
+                                <div class="search-bar-container"><input type="text" placeholder="Search volunteers..."
+                                        class="search-input"><button class="search-button"><i
+                                            class="ri-search-line"></i></button></div>
+                                <div class="select-container"><select class="custom-select">
+                                        <option>All Status</option>
+                                        <option>Active</option>
+                                        <option>Inactive</option>
+                                    </select><i class="ri-arrow-down-s-line"></i></div>
+                                <button class="button button-primary"><i class="ri-add-line"></i>Add Volunteer</button>
+                            </div>
+                        </div>
+                        <div class="card table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th><input type="checkbox" class="custom-checkbox"></th>
+                                        <th>Name</th>
+                                        <th>Contact</th>
+                                        <th>Assigned Hub</th>
+                                        <th>Working Hours</th>
+                                        <th>Salary</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><input type="checkbox" class="custom-checkbox"></td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                                <div class="user-cell-info">
+                                                    <div class="user-name">Ramesh Subramaniam</div>
+                                                    <div class="user-id">ID: VOL-1023</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="contact-info">
+                                                <div>+91 98765 43210</div>
+                                                <div class="contact-email">ramesh.s@gmail.com</div>
+                                            </div>
+                                        </td>
+                                        <td>Central Hub</td>
+                                        <td>9:00 AM - 5:00 PM</td>
+                                        <td>₹ 15,000 / month</td>
+                                        <td><span class="status-pill status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button><button class="icon-button"><i
+                                                        class="ri-more-2-fill"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="custom-checkbox"></td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                                <div class="user-cell-info">
+                                                    <div class="user-name">Divya Krishnan</div>
+                                                    <div class="user-id">ID: VOL-1045</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="contact-info">
+                                                <div>+91 87654 32109</div>
+                                                <div class="contact-email">divya.k@gmail.com</div>
+                                            </div>
+                                        </td>
+                                        <td>South Chennai Hub</td>
+                                        <td>10:00 AM - 6:00 PM</td>
+                                        <td>₹ 14,500 / month</td>
+                                        <td><span class="status-pill status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button><button class="icon-button"><i
+                                                        class="ri-more-2-fill"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="custom-checkbox"></td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                                <div class="user-cell-info">
+                                                    <div class="user-name">Karthik Rajan</div>
+                                                    <div class="user-id">ID: VOL-1067</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="contact-info">
+                                                <div>+91 76543 21098</div>
+                                                <div class="contact-email">karthik.r@gmail.com</div>
+                                            </div>
+                                        </td>
+                                        <td>North Chennai Hub</td>
+                                        <td>8:00 AM - 4:00 PM</td>
+                                        <td>₹ 15,500 / month</td>
+                                        <td><span class="status-pill status-on-leave">On Leave</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button><button class="icon-button"><i
+                                                        class="ri-more-2-fill"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="custom-checkbox"></td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                                <div class="user-cell-info">
+                                                    <div class="user-name">Meena Sundaram</div>
+                                                    <div class="user-id">ID: VOL-1089</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="contact-info">
+                                                <div>+91 65432 10987</div>
+                                                <div class="contact-email">meena.s@gmail.com</div>
+                                            </div>
+                                        </td>
+                                        <td>East Chennai Hub</td>
+                                        <td>9:00 AM - 5:00 PM</td>
+                                        <td>₹ 14,000 / month</td>
+                                        <td><span class="status-pill status-active">Active</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button><button class="icon-button"><i
+                                                        class="ri-more-2-fill"></i></button></div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><input type="checkbox" class="custom-checkbox"></td>
+                                        <td>
+                                            <div class="user-cell">
+                                                <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                                <div class="user-cell-info">
+                                                    <div class="user-name">Rajesh Venkataraman</div>
+                                                    <div class="user-id">ID: VOL-1102</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="contact-info">
+                                                <div>+91 54321 09876</div>
+                                                <div class="contact-email">rajesh.v@gmail.com</div>
+                                            </div>
+                                        </td>
+                                        <td>West Chennai Hub</td>
+                                        <td>10:00 AM - 6:00 PM</td>
+                                        <td>₹ 15,000 / month</td>
+                                        <td><span class="status-pill status-inactive">Inactive</span></td>
+                                        <td>
+                                            <div class="action-buttons"><button class="icon-button"><i
+                                                        class="ri-eye-line"></i></button><button class="icon-button"><i
+                                                        class="ri-edit-line"></i></button><button class="icon-button"><i
+                                                        class="ri-more-2-fill"></i></button></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="table-footer">
+                                <div class="footer-text">Showing 5 of 187 volunteers</div>
+                                <div class="pagination">
+                                    <button class="icon-button page-button"><i
+                                            class="ri-arrow-left-s-line"></i></button>
+                                    <button class="page-button active">1</button>
+                                    <button class="page-button">2</button>
+                                    <button class="page-button">3</button>
+                                    <button class="icon-button page-button"><i
+                                            class="ri-arrow-right-s-line"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="full-width-section">
+                        <div class="section-header">
+                            <h2 class="section-title">Recent Donations</h2>
+                            <a href="#" class="view-all-link">View All Donations</a>
+                        </div>
+                        <div class="grid donations-grid">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Latest Monetary Donations</h3>
+                                    <button class="button-text"><i class="ri-download-line"></i>Export</button>
+                                </div>
+                                <div class="donations-list custom-scrollbar">
+                                    <div class="donation-item">
+                                        <div class="donation-details">
+                                            <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                            <div class="user-info">
+                                                <div class="user-name">Nidhi</div>
+                                                <div class="user-role">nidhi.p@gmail.com</div>
+                                            </div>
+                                        </div>
+                                        <div class="donation-amount-info">
+                                            <div class="donation-amount">₹ 25,000</div>
+                                            <div class="donation-time">15 Jun, 10:23 AM</div>
+                                        </div>
+                                    </div>
+                                    <div class="donation-item">
+                                        <div class="donation-details">
+                                            <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                            <div class="user-info">
+                                                <div class="user-name">Surya</div>
+                                                <div class="user-role">surya.n@gmail.com</div>
+                                            </div>
+                                        </div>
+                                        <div class="donation-amount-info">
+                                            <div class="donation-amount">₹ 15,000</div>
+                                            <div class="donation-time">15 Jun, 09:45 AM</div>
+                                        </div>
+                                    </div>
+                                    <div class="donation-item">
+                                        <div class="donation-details">
+                                            <div class="user-avatar"><i class="ri-user-line"></i></div>
+                                            <div class="user-info">
+                                                <div class="user-name">Sidharth</div>
+                                                <div class="user-role">sidharth.k@gmail.com</div>
+                                            </div>
+                                        </div>
+                                        <div class="donation-amount-info">
+                                            <div class="donation-amount">₹ 10,000</div>
+                                            <div class="donation-time">15 Jun, 09:12 AM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3 class="card-title">Latest Food Donations</h3>
+                                    <button class="button-text"><i class="ri-download-line"></i>Export</button>
+                                </div>
+                                <div class="donations-list custom-scrollbar">
+                                    <div class="donation-item">
+                                        <div class="donation-details">
+                                            <div class="user-avatar"><i class="ri-store-line"></i></div>
+                                            <div class="user-info">
+                                                <div class="user-name">Saravana Bhavan</div>
+                                                <div class="user-role">T. Nagar, Chennai</div>
+                                            </div>
+                                        </div>
+                                        <div class="donation-amount-info">
+                                            <div class="donation-amount-food">120 kg Rice</div>
+                                            <div class="donation-time">15 Jun, 11:30 AM</div>
+                                        </div>
+                                    </div>
+                                    <div class="donation-item">
+                                        <div class="donation-details">
+                                            <div class="user-avatar"><i class="ri-store-line"></i></div>
+                                            <div class="user-info">
+                                                <div class="user-name">Adyar Ananda Bhavan</div>
+                                                <div class="user-role">Adyar, Chennai</div>
+                                            </div>
+                                        </div>
+                                        <div class="donation-amount-info">
+                                            <div class="donation-amount-food">80 kg Vegetables</div>
+                                            <div class="donation-time">15 Jun, 10:15 AM</div>
+                                        </div>
+                                    </div>
+                                    <div class="donation-item">
+                                        <div class="donation-details">
+                                            <div class="user-avatar"><i class="ri-hotel-line"></i></div>
+                                            <div class="user-info">
+                                                <div class="user-name">Taj Coromandel</div>
+                                                <div class="user-role">Nungambakkam, Chennai</div>
+                                            </div>
+                                        </div>
+                                        <div class="donation-amount-info">
+                                            <div class="donation-amount-food">150 kg Mixed Food</div>
+                                            <div class="donation-time">15 Jun, 09:45 AM</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Leaflet JS for Maps -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+    <!-- Custom JavaScript -->
+    <script src="/admin_page/script.js"></script>
+</body>
+
+</html>

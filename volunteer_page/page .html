@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Dashboard</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link rel="stylesheet" href="/volunteer_page/page.css">
+    <script async
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAs3Sdc1xx_O7taL6ZeAzfqLmvbkvnz4D4&callback=initMap">
+        </script>
+
+
+
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-left">
+            <img src="logo.png" alt="Logo" class="logo">
+            <span class="org-name">Aagaaram Foundation</span>
+        </div>
+        <div class="navbar-right">
+            <span class="welcome"><i class="fa-regular fa-user"></i> Welcome, David</span>
+            <span class="notification"><i class="fa-regular fa-bell"></i><span class="badge">3</span></span>
+            <div class="profile-dropdown">
+                <i class="fa-regular fa-user-circle"></i>
+                <div class="dropdown-content">
+                    <a href="#">Profile <i class="fa-regular fa-id-badge"></i></a>
+                    <a href="#">Settings <i class="fa-regular fa-gear"></i></a>
+                    <a href="#">Logout <i class="fa-solid fa-power-off"></i></a>
+                </div>
+            </div>
+            <span class="date-time"><i class="fa-regular fa-clock"></i> <span id="currentDateTime"></span></span>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard -->
+    <main>
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+            <h2><i class="fa-regular fa-hand-wave"></i> Welcome back, David!</h2>
+            <p>Thank you for your dedication to feeding those in need.</p>
+        </section>
+
+        <!-- Stats Cards -->
+        <section class="stats-section" id="statsContainer"></section>
+
+        <!-- Upcoming Shifts -->
+        <section class="upcoming-shifts">
+            <h3><i class="fa-regular fa-calendar-check"></i> UPCOMMING SHIFTS</h3>
+            <div class="filter-tabs">
+                <button class="tab active" data-range="today">Today</button>
+                <button class="tab" data-range="week">This Week</button>
+                <button class="tab" data-range="month">This Month</button>
+                <input type="date" id="startDate"> to <input type="date" id="endDate">
+            </div>
+            <div id="upcomingShifts"></div>
+        </section>
+
+
+        <!-- Hub Locations -->
+        <section class="hub-locations">
+            <h3><i class="fa-regular fa-building"></i> Hub Locations</h3>
+            <div id="map" style="height:400px; width:100%; border-radius:12px;"></div>
+            <div id="hubLocations" class="hub-locations-list"></div>
+        </section>
+
+        <!-- Your Impact + Calendar -->
+        <section class="impact-calendar">
+            <div class="impact-chart">
+                <h3> Your Impact</h3>
+                <canvas id="impactChart"></canvas>
+            </div>
+            <div class="calendar-section">
+                <h3><i class="fa-regular fa-calendar"></i> Calendar</h3>
+                <div id="calendar"></div>
+            </div>
+        </section>
+
+        <!-- Available Shifts -->
+        <section class="available-shifts-section">
+            <h3><i class="fa-regular fa-clock"></i> Available Shifts</h3>
+            <div id="availableShifts"></div>
+        </section>
+
+        <!-- Shift Summary Table -->
+        <section class="shift-summary">
+            <h3><i class="fa-regular fa-table"></i> Shift Summary</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th><i class="fa-regular fa-calendar"></i> Date</th>
+                        <th><i class="fa-regular fa-building"></i> Hub</th>
+                        <th><i class="fa-regular fa-clipboard"></i> Task</th>
+                        <th><i class="fa-regular fa-money-bill"></i> Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="shiftSummaryTable"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <!-- JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/volunteer_page/page.js"></script>
+</body>
+
+</html>
