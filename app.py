@@ -29,7 +29,8 @@ CORS(app, supports_credentials=True)
 
 # MongoDB connection
 MONGO_URI = os.environ.get('MONGO_URI', 'mongodb://localhost:27017/')
-client = MongoClient(MONGO_URI, tls=True, tlsAllowInvalidCertificates=True)
+client = MongoClient(MONGO_URI)
+
 db = client['foodpal_db']
 # Collections
 users_collection = db['users']
